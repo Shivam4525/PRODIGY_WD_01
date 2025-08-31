@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Landing Page</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      scroll-behavior: smooth;
+      background-color: #F0C38E;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: transparent;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background-color 0.4s ease, box-shadow 0.3s ease;
+      z-index: 1000;
+    }
+
+    nav.scrolled {
+      background-color: #714B2B; 
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-logo {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #714B2B; 
+    }
+
+    nav.scrolled .nav-logo {
+      color: #F0C38E; 
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #714B2B; 
+      font-size: 1.5rem;
+      font-weight: 500;
+      padding: 10px 15px;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled .nav-links a {
+      color: #F0C38E;
+    }
+
+    nav.scrolled .nav-links a:hover,
+    .nav-links a:hover {
+      background-color: #F0C38E;
+      color: #714B2B;
+      font-weight: bold;
+    }
+
+    .nav-spacer {
+      height: 80px;
+    }
+
+    section {
+      padding: 100px 60px;
+      min-height: 100vh;
+      background-color: #F0C38E;
+    }
+
+    section:nth-child(even) {
+      background-color: #714B2B;
+      color: #F0C38E; 
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: inherit;
+    }
+
+    p {
+      font-size: 1.5rem;
+      max-width: 800px;
+      margin-top: 20px;
+      color: inherit;
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="nav-logo">Interactive Site</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <div class="nav-spacer"></div>
+
+  <section id="home">
+    <h1>Home Page</h1>
+    <p>Welcome! This site presents my project in a simple and interactive way.</p>
+  </section>
+
+  <section id="about">
+    <h1>About Us</h1>
+    <p>This page gives a short overview of my project, its idea, and purpose.</p>
+  </section>
+
+  <section id="services">
+    <h1>Services</h1>
+    <p>Here you can see the main functions and features of my project.</p>
+  </section>
+
+  <section id="contact">
+    <h1>Contact</h1>
+    <p>Get in touch with me for questions, feedback, or suggestions.</p>
+  </section>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  </script>
+
+</body>
+</html>
